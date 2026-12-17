@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="ka" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ქართული ენა ციფრულ ეპოქაში — ინტერაქტიული ქვიზი</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --bg-accent: radial-gradient(circle at 12% 10%, rgba(214, 54, 73, 0.08), transparent 36%),
+                   radial-gradient(circle at 90% 15%, rgba(30, 42, 120, 0.10), transparent 40%),
+                   radial-gradient(circle at 50% 95%, rgba(14, 159, 110, 0.07), transparent 42%);
+      --card: #ffffff;
+      --card-soft: #f8fafc;
+      --text: #162033;
+      --muted: #5b677e;
+      --border: #e2e8f0;
+      --primary: #1e2a78;
+      --primary-hover: #16205e;
+      --accent: #d63649;
+      --success: #0e9f6e;
+      --success-bg: #ecfdf5;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --shadow: 0 18px 40px -18px rgba(22, 32, 51, 0.18);
+      --shadow-sm: 0 6px 18px -10px rgba(22, 32, 51, 0.14);
+      --radius: 20px;
+      --radius-sm: 14px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0c1222;
+      --bg-accent: radial-gradient(circle at 15% 10%, rgba(214, 54, 73, 0.15), transparent 36%),
+                   radial-gradient(circle at 88% 15%, rgba(79, 102, 241, 0.18), transparent 40%);
+      --card: #141c33;
+      --card-soft: #1a2440;
+      --text: #eef2ff;
+      --muted: #9aa7c2;
+      --border: #283556;
+      --primary: #5b73f5;
+      --primary-hover: #4760e8;
+      --accent: #f05a6d;
+      --success: #22c58b;
+      --success-bg: rgba(34, 197, 139, 0.14);
+      --danger: #f87171;
+      --danger-bg: rgba(248, 113, 113, 0.14);
+      --warning: #fbbf24;
+      --warning-bg: rgba(251, 191, 36, 0.14);
+      --shadow: 0 22px 48px -20px rgba(0, 0, 0, 0.55);
+      --shadow-sm: 0 8px 20px -10px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Noto Sans Georgian", "Sylfaen", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-accent);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 18px 20px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      font-weight: 800;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 20px 40px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeUp 0.32s ease;
+    }
+
+    .screen.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.84rem;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(1.7rem, 3.6vw, 2.45rem);
+      font-weight: 800;
+      line-height: 1.24;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.02rem;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .cat-card {
+      text-align: left;
+      background: var(--card-soft);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px 18px;
+      cursor: pointer;
+      font: inherit;
+      color: var(--text);
+      transition: all 0.18s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cat-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .cat-card.selected {
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 8%, var(--card));
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent);
+    }
+
+    .cat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cat-icon { font-size: 1.45rem; }
+
+    .cat-count {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 12%, transparent);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .cat-title { font-weight: 800; font-size: 1.02rem; }
+    .cat-desc { font-size: 0.88rem; color: var(--muted); }
+
+    .options-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 18px;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 22px;
+    }
+
+    .toggle-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 14px 26px;
+      font: inherit;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.14s ease, opacity 0.15s ease, background 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #3346b0);
+      color: #fff;
+      box-shadow: 0 12px 24px -10px rgba(30, 42, 120, 0.5);
+    }
+
+    .btn-accent {
+      background: linear-gradient(135deg, var(--accent), #e6495c);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: var(--card-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-full { width: 100%; padding: 16px 26px; font-size: 1.06rem; }
+
+    .neo-section {
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .neo-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .neo-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .neo-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .neo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .neo-chip {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .neo-chip .old {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .neo-chip .arrow {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin: 2px 0;
+    }
+
+    .neo-chip .new {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .quiz-hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .hud-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stat-pill {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stat-pill.streak {
+      color: var(--warning);
+      border-color: color-mix(in srgb, var(--warning) 40%, var(--border));
+      background: var(--warning-bg);
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 10px;
+      background: var(--card-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .timer-wrap {
+      width: 100%;
+      height: 6px;
+      background: var(--card-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .timer-wrap.hidden { display: none; }
+
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--success);
+      transition: width 0.1s linear, background-color 0.25s ease;
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .q-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--primary) 11%, transparent);
+      color: var(--primary);
+    }
+
+    .q-hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .q-prompt {
+      font-size: clamp(1.22rem, 2.5vw, 1.62rem);
+      font-weight: 800;
+      line-height: 1.38;
+      margin-bottom: 20px;
+    }
+
+    .q-term {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 14px;
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      color: var(--accent);
+      font-size: 1.05em;
+    }
+
+    .answers-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .ans-btn {
+      text-align: left;
+      background: var(--card-soft);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.16s ease;
+    }
+
+    .ans-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 6%, var(--card));
+      transform: translateY(-1px);
+    }
+
+    .ans-btn:disabled { cursor: default; }
+
+    .ans-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .ans-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--text);
+    }
+
+    .ans-btn.correct .ans-key {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .ans-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: var(--text);
+    }
+
+    .ans-btn.wrong .ans-key {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .ans-btn.dimmed { opacity: 0.56; }
+
+    .feedback {
+      margin-top: 20px;
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+      border: 1px solid var(--border);
+      display: none;
+      animation: fadeUp 0.24s ease;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--success-bg); border-color: color-mix(in srgb, var(--success) 45%, transparent); }
+    .feedback.bad { background: var(--danger-bg); border-color: color-mix(in srgb, var(--danger) 45%, transparent); }
+    .feedback.timeout { background: var(--warning-bg); border-color: color-mix(in srgb, var(--warning) 45%, transparent); }
+
+    .fb-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .fb-text { font-size: 0.96rem; margin-bottom: 8px; }
+    .fb-source { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+
+    .quiz-footer {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .res-hero {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .ring-box {
+      position: relative;
+      width: 148px;
+      height: 148px;
+      flex-shrink: 0;
+    }
+
+    .ring-box svg { transform: rotate(-90deg); width: 100%; height: 100%; }
+    .ring-bg { fill: none; stroke: var(--border); stroke-width: 12; }
+    .ring-fg {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 12;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.9s ease;
+    }
+
+    .ring-label {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      text-align: center;
+    }
+
+    .ring-pct { font-size: 2rem; font-weight: 800; line-height: 1; }
+    .ring-sub { font-size: 0.82rem; color: var(--muted); font-weight: 700; margin-top: 4px; }
+
+    .res-summary { max-width: 440px; }
+    .res-summary h2 { font-size: 1.55rem; font-weight: 800; margin-bottom: 6px; }
+    .res-summary p { color: var(--muted); font-size: 0.98rem; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .stat-box {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-box .num { font-size: 1.45rem; font-weight: 800; }
+    .stat-box .lbl { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+
+    .breakdown {
+      margin-bottom: 22px;
+      padding: 16px 18px;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .breakdown h3 { font-size: 0.96rem; margin-bottom: 12px; }
+
+    .bd-row { margin-bottom: 10px; }
+    .bd-row:last-child { margin-bottom: 0; }
+    .bd-head { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 700; margin-bottom: 4px; }
+    .bd-bar { height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; }
+    .bd-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--success)); border-radius: 999px; }
+
+    .res-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .review-wrap h3 { font-size: 1rem; margin-bottom: 12px; }
+    .review-list { display: grid; gap: 10px; }
+
+    .rev-item {
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--success);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: var(--card-soft);
+      font-size: 0.92rem;
+    }
+
+    .rev-item.wrong { border-left-color: var(--danger); }
+    .rev-q { font-weight: 700; margin-bottom: 4px; }
+    .rev-a { color: var(--muted); font-size: 0.88rem; margin-bottom: 4px; }
+    .rev-exp { font-size: 0.86rem; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 15, 30, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 720px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-head h2 { font-size: 1.25rem; }
+
+    .dict-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    .dict-table th, .dict-table td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dict-table th { color: var(--muted); font-size: 0.82rem; font-weight: 700; }
+
+    .bad-word { color: var(--danger); font-weight: 600; }
+    .good-word { color: var(--success); font-weight: 700; }
+
+    .footer {
+      text-align: center;
+      padding: 14px 20px 26px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: var(--card);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 700px) {
+      .card { padding: 20px 16px; }
+      .cat-grid, .answers-grid, .neo-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .res-hero { text-align: center; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" id="brandHome" role="button" tabindex="0" title="მთავარ გვერდზე დაბრუნება">
+      <div class="brand-mark">ქ</div>
+      <span>ქართული ენის ინტერნეტრესურსი</span>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="openDictBtn" type="button">📖 ლექსიკონი</button>
+      <button class="icon-btn" id="soundToggleBtn" type="button" title="ხმის ჩართვა / გამორთვა">🔊</button>
+      <button class="icon-btn" id="themeToggleBtn" type="button" title="თემის შეცვლა">🌙</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="screen active" id="startScreen">
+      <div class="card">
+        <div class="hero">
+          <div class="pill">🎯 ინტერაქტიული ენობრივი ვებ-ქვიზი</div>
+          <h1>ქართული ენა ციფრულ ეპოქაში</h1>
+          <p>შეამოწმე, რამდენად სწორად ვწერთ და ვსაუბრობთ ყოველდღე: აირჩიე კატეგორია, უპასუხე კითხვებს და ნახე მოკლე, სანდო განმარტებები.</p>
+        </div>
+
+        <div class="cat-grid" id="catGrid">
+          <button class="cat-card selected" data-cat="all" type="button">
+            <div class="cat-top">
+              <span class="cat-icon">🏆</span>
+              <span class="cat-count">18 კითხვა</span>
+            </div>
+            <div class="cat-title">ყველა კატეგორია</div>
+            <div class="cat-desc">შეცდომები, ბარბარიზმები და ციფრული ტერმინები ერთად</div>
+          </button>
+          <button class="cat-card" data-cat="errors" type="button">
+            <div class="cat-top">
+              <span class="cat-icon">✍️</span>
+              <span class="cat-count">6 კითხვა</span>
+            </div>
+            <div class="cat-title">გავრცელებული შეცდომები</div>
+            <div class="cat-desc">„სწორია თუ არასწორია?“ — მართლწერა და სტილი</div>
+          </button>
+          <button class="cat-card" data-cat="barbarisms" type="button">
+            <div class="cat-top">
+              <span class="cat-icon">🗣️</span>
+              <span class="cat-count">6 კითხვა</span>
+            </div>
+            <div class="cat-title">ბარბარიზმები ქართულად</div>
+            <div class="cat-desc">იპოვე ყოველდღიური ბარბარიზმის ქართული შესატყვისი</div>
+          </button>
+          <button class="cat-card" data-cat="digital" type="button">
+            <div class="cat-top">
+              <span class="cat-icon">💻</span>
+              <span class="cat-count">6 კითხვა</span>
+            </div>
+            <div class="cat-title">ციფრული და IT ტერმინები</div>
+            <div class="cat-desc">როგორ ვთქვათ ონლაინ-სიტყვები გამართულად ქართულად</div>
+          </button>
+        </div>
+
+        <div class="options-bar">
+          <div class="toggle-group">
+            <label class="toggle-label">
+              <input type="checkbox" id="timerToggle" checked>
+              ⏱ ტაიმერი (15 წმ / კითხვა)
+            </label>
+            <label class="toggle-label">
+              <input type="checkbox" id="shuffleToggle" checked>
+              🔀 კითხვების არევა
+            </label>
+          </div>
+          <span class="neo-sub">კლავიატურა: 1–4 არჩევა · Enter შემდეგი</span>
+        </div>
+
+        <button class="btn btn-primary btn-full" id="startBtn" type="button">🚀 ქვიზის დაწყება</button>
+
+        <div class="neo-section">
+          <div class="neo-header">
+            <span class="neo-title">✨ იცოდით თუ არა? — ახალი სიტყვების პოპულარიზაცია</span>
+            <span class="neo-sub">მაგალითები საშინაო დავალების თემატიკიდან</span>
+          </div>
+          <div class="neo-grid">
+            <div class="neo-chip">
+              <div class="old">ჰიპერმარკეტი</div>
+              <div class="arrow">↓</div>
+              <div class="new">უზარბაზარი</div>
+            </div>
+            <div class="neo-chip">
+              <div class="old">ჰეშთეგი</div>
+              <div class="arrow">↓</div>
+              <div class="new">თემსაკვეთი</div>
+            </div>
+            <div class="neo-chip">
+              <div class="old">ტოპინგი</div>
+              <div class="arrow">↓</div>
+              <div class="new">თავსართავი</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="quizScreen">
+      <div class="card">
+        <div class="quiz-hud">
+          <div class="hud-stats">
+            <span class="stat-pill" id="qCounter">კითხვა 1 / 18</span>
+            <span class="stat-pill" id="scorePill">✅ ქულა: 0</span>
+            <span class="stat-pill streak" id="streakPill">🔥 სერია: 0</span>
+          </div>
+          <button class="icon-btn" id="quitBtn" type="button">↩ მთავარზე</button>
+        </div>
+
+        <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="timer-wrap" id="timerWrap"><div class="timer-fill" id="timerFill"></div></div>
+
+        <div class="q-meta">
+          <span class="q-badge" id="qBadge">კატეგორია</span>
+          <span class="q-hint" id="timerText">15 წმ</span>
+        </div>
+
+        <div class="q-prompt" id="qPrompt"></div>
+        <div class="answers-grid" id="answersGrid"></div>
+
+        <div class="feedback" id="feedbackBox">
+          <div class="fb-title" id="fbTitle"></div>
+          <div class="fb-text" id="fbText"></div>
+          <div class="fb-source" id="fbSource"></div>
+        </div>
+
+        <div class="quiz-footer">
+          <span class="neo-sub" id="bestStreakHint">საუკეთესო სერია: 0</span>
+          <button class="btn btn-primary" id="nextBtn" type="button" style="display:none;">შემდეგი კითხვა →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="resultScreen">
+      <div class="card">
+        <div class="res-hero">
+          <div class="ring-box">
+            <svg viewBox="0 0 120 120">
+              <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+              <circle class="ring-fg" id="scoreRing" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="326.73"></circle>
+            </svg>
+            <div class="ring-label">
+              <div>
+                <div class="ring-pct" id="resPct">0%</div>
+                <div class="ring-sub" id="resFraction">0 / 0</div>
+              </div>
+            </div>
+          </div>
+          <div class="res-summary">
+            <h2 id="resTitle">შედეგი</h2>
+            <p id="resMessage"></p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box"><div class="num" style="color:var(--success)" id="stCorrect">0</div><div class="lbl">სწორი</div></div>
+          <div class="stat-box"><div class="num" style="color:var(--danger)" id="stWrong">0</div><div class="lbl">შეცდომა</div></div>
+          <div class="stat-box"><div class="num" style="color:var(--warning)" id="stStreak">0</div><div class="lbl">მაქს. სერია</div></div>
+          <div class="stat-box"><div class="num" style="color:var(--primary)" id="stTime">0წმ</div><div class="lbl">სულ დრო</div></div>
+        </div>
+
+        <div class="breakdown" id="breakdownBox">
+          <h3>შედეგები კატეგორიების მიხედვით</h3>
+          <div id="breakdownList"></div>
+        </div>
+
+        <div class="res-actions">
+          <button class="btn btn-primary" id="replayBtn" type="button">🔄 ხელახლა თამაში</button>
+          <button class="btn btn-accent" id="retryWrongBtn" type="button" style="display:none;">🎯 შეცდომების გამეორება</button>
+          <button class="btn btn-secondary" id="copyBtn" type="button">📋 შედეგის კოპირება</button>
+          <button class="btn btn-secondary" id="homeBtn" type="button">🏠 მთავარი გვერდი</button>
+        </div>
+
+        <div class="review-wrap">
+          <h3>პასუხების განხილვა</h3>
+          <div class="review-list" id="reviewList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    საშინაო დავალება — „ქართული ენის ინტერნეტრესურსი“ · ავტორები: <strong>ეკატერინა ხარაზიშვილი, ანუკი ვარდოსანიძე</strong> · წყაროები: barbarisms.ge, edu.aris.ge, stsoria.ge, etaloni.ge
+  </footer>
+
+  <div class="modal-backdrop" id="dictModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>📖 სანდო მინი-ლექსიკონი და წყაროები</h2>
+        <button class="icon-btn" id="closeDictBtn" type="button">✕ დახურვა</button>
+      </div>
+      <p style="font-size:0.9rem;color:var(--muted);margin-bottom:14px;">
+        ქვიზში გამოყენებული ბარბარიზმებისა და ციფრული ტერმინების შესატყვისები ეყრდნობა <strong>ბარბარიზმების ლექსიკონს</strong> (barbarisms.ge), ხოლო მართლწერის მაგალითები — ქართული ენის გრამატიკულ ცნობარებს (edu.aris.ge, stsoria.ge, etaloni.ge).
+      </p>
+      <table class="dict-table">
+        <thead>
+          <tr><th>ბარბარიზმი / შეცდომა</th><th>სწორი ფორმა / შესატყვისი</th><th>წყარო</th></tr>
+        </thead>
+        <tbody id="dictBody"></tbody>
+      </table>
+      <p style="font-size:0.84rem;color:var(--muted);">
+        <strong>დამატებითი ნიმუშები:</strong> დაფორვარდება → გადაგზავნა · დაჩექინება → დარეგისტრირება (barbarisms.ge); ბევრჯელ → ბევრჯერ · საშვალება → საშუალება (etaloni.ge).
+      </p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const CAT_LABELS = {
+      errors: "გავრცელებული შეცდომები",
+      barbarisms: "ბარბარიზმები ქართულად",
+      digital: "ციფრული და IT ტერმინები"
+    };
+
+    const QUESTIONS = [
+      {
+        cat: "errors",
+        prompt: "რომელი ფორმაა სწორი ქართულ მართლწერაში?",
+        options: ["ვიღაცები", "ვიღაცეები"],
+        answer: "ვიღაცები",
+        explanation: "სწორი ფორმაა „ვიღაცები“ (და არა „ვიღაცეები“). ასევე სწორია: „რაღაცები“ და „კვირები“.",
+        source: "edu.aris.ge — ტექსტის რედაქტირების ცნობარი"
+      },
+      {
+        cat: "errors",
+        prompt: "რომელი გამოთქმაა სწორი?",
+        options: ["მადლობა გადაუხადა", "მადლობა მოუხადა"],
+        answer: "მადლობა გადაუხადა",
+        explanation: "ბოდიშს იხდიან, ხოლო მადლობას — უხდიან ან გადაუხდიან: სწორია „მადლობა გადაუხადა“.",
+        source: "edu.aris.ge — გავრცელებული შეცდომები"
+      },
+      {
+        cat: "errors",
+        prompt: "რომელი დაწერილობაა მართებული?",
+        options: ["შეურაცხყოფა", "შეურაწყოფა"],
+        answer: "შეურაცხყოფა",
+        explanation: "ხშირი შეცდომაა „შეურაწყოფა“. გამართული ფორმაა „შეურაცხყოფა“ („ც“ და „ხ“ თანხმოვნებით).",
+        source: "stsoria.ge — მართლწერა"
+      },
+      {
+        cat: "errors",
+        prompt: "აირჩიე სწორი ფორმა:",
+        options: ["სერტიფიკატი", "სერთიფიკატი"],
+        answer: "სერტიფიკატი",
+        explanation: "სწორია „სერტიფიკატი“ („ტ“ და არა „თ“). სიტყვა „სერთიფიკატი“ არასწორია.",
+        source: "etaloni.ge — მართლწერის წესები"
+      },
+      {
+        cat: "errors",
+        prompt: "როგორ იწერება რიგობითი რიცხვითი სახელი სწორად?",
+        options: ["მე-21", "მე-21-ე"],
+        answer: "მე-21",
+        explanation: "„მე-“ თავსართის დართვისას ბოლოსართი „-ე“ აღარ იწერება: „მე-21-ე“ არასწორია, სწორია „მე-21“.",
+        source: "stsoria.ge — მართლწერა"
+      },
+      {
+        cat: "errors",
+        prompt: "რომელი ვარიანტია სწორი პრეზენტაციის სათაურისთვის?",
+        options: ["ქართული ენის ინტერნეტრესურსი", "ქართული ენის ინტერნეტრესურსი."],
+        answer: "ქართული ენის ინტერნეტრესურსი",
+        explanation: "ქართულში სათაურებისა და სახელწოდებების ბოლოს წერტილი არ იწერება.",
+        source: "edu.aris.ge — სათაურების მართლწერა"
+      },
+      {
+        cat: "barbarisms",
+        prompt: "რა არის ამ ბარბარიზმის სწორი ქართული შესატყვისი?",
+        term: "დედლაინი",
+        options: ["ბოლო / უკანასკნელი ვადა", "საწყისი ეტაპი", "შეჯამების ფურცელი", "მოკლე შესვენება"],
+        answer: "ბოლო / უკანასკნელი ვადა",
+        explanation: "ინგლისური სიტყვა deadline ქართულად ნიშნავს „უკანასკნელ / ბოლო ვადას“ (მაგ.: დავალების ჩაბარების ბოლო ვადა).",
+        source: "barbarisms.ge — ბარბარიზმების ლექსიკონი"
+      },
+      {
+        cat: "barbarisms",
+        prompt: "რით ჩავანაცვლოთ ქართულში ეს სიტყვა?",
+        term: "ივენთი",
+        options: ["ღონისძიება / შეკრება", "სტატიის სათაური", "გაკვეთილის ცხრილი", "ინტერნეტკავშირი"],
+        answer: "ღონისძიება / შეკრება",
+        explanation: "ინგლისური event ქართულად ითქმის როგორც „ღონისძიება“ ან „შეკრება“.",
+        source: "barbarisms.ge — ბარბარიზმების ლექსიკონი"
+      },
+      {
+        cat: "barbarisms",
+        prompt: "რა არის სწორი ქართული შესატყვისი?",
+        term: "ფიდბექი",
+        options: ["გამოხმაურება / რეაქცია", "უკუღმა ბრუნვა", "პროგრამის შეცდომა", "წინასწარი გადახდა"],
+        answer: "გამოხმაურება / რეაქცია",
+        explanation: "feedback ქართულად არის „გამოხმაურება“, „რეაქცია“ მოვლენაზე ან ღონისძიებაზე.",
+        source: "barbarisms.ge — ბარბარიზმების ლექსიკონი"
+      },
+      {
+        cat: "barbarisms",
+        prompt: "სოციალურ ქსელებში რას ვუწოდებთ ქართულად „ფოლოუერს“?",
+        term: "ფოლოუერი",
+        options: ["მიმდევარი", "მმართველი", "დამფინანსებელი", "რედაქტორი"],
+        answer: "მიმდევარი",
+        explanation: "follower ქართულად არის „მიმდევარი“ — მაგ.: „რამდენი მიმდევარი ჰყავს თქვენს გვერდს?“",
+        source: "barbarisms.ge — ბარბარიზმების ლექსიკონი"
+      },
+      {
+        cat: "barbarisms",
+        prompt: "რა ქართული შესატყვისი აქვს ზმნას „დალაიქება“?",
+        term: "დალაიქება",
+        options: ["მოწონება", "დამალვა", "წაშლა", "დაბლოკვა"],
+        answer: "მოწონება",
+        explanation: "ინგლისური to like ქართულად არის „მოწონება“ (მაგ.: „მოიწონეთ ჩემი გვერდი“).",
+        source: "barbarisms.ge — ბარბარიზმების ლექსიკონი"
+      },
+      {
+        cat: "barbarisms",
+        prompt: "რას ნიშნავს ქართულად „დაბუსტვა“?",
+        term: "დაბუსტვა",
+        options: ["რეკლამის გაკეთება, პოპულარობის გაზრდა", "ფაილის შეკუმშვა", "პაროლის შეცვლა", "ტექსტის თარგმნა"],
+        answer: "რეკლამის გაკეთება, პოპულარობის გაზრდა",
+        explanation: "ინგლისური to boost ქართულად ითქმის როგორც „რეკლამის გაკეთება“ ან „პოპულარობის გაზრდა“.",
+        source: "barbarisms.ge — ბარბარიზმების ლექსიკონი"
+      },
+      {
+        cat: "digital",
+        prompt: "რომელია „იუზერის“ გამართული ქართული შესატყვისი?",
+        term: "იუზერი",
+        options: ["მომხმარებელი", "დეველოპერი", "მიმწოდებელი", "დიზაინერი"],
+        answer: "მომხმარებელი",
+        explanation: "ინგლისური user ქართულად არის „მომხმარებელი“ (მაგ.: „ამ პროგრამას ბევრი მომხმარებელი ჰყავს“).",
+        source: "barbarisms.ge — ბარბარიზმების ლექსიკონი"
+      },
+      {
+        cat: "digital",
+        prompt: "რა ქართული სიტყვით უნდა შევცვალოთ „აფდეითი“?",
+        term: "აფდეითი / აპდეითი",
+        options: ["განახლება", "წაშლა", "გადატვირთვა", "დაცვა"],
+        answer: "განახლება",
+        explanation: "ინგლისური update ქართულად არის „განახლება“ — აპლიკაციის ან სისტემის განახლება.",
+        source: "barbarisms.ge — ბარბარიზმების ლექსიკონი"
+      },
+      {
+        cat: "digital",
+        prompt: "როგორ ვთქვათ „დასეივება“ სუფთა ქართულად?",
+        term: "დასეივება",
+        options: ["შენახვა", "გაგზავნა", "ბეჭდვა", "გაფილტვრა"],
+        answer: "შენახვა",
+        explanation: "ინგლისური to save ქართულად არის „შენახვა“ — მაგ.: „ფაილი შეინახე დროულად“.",
+        source: "barbarisms.ge — ბარბარიზმების ლექსიკონი"
+      },
+      {
+        cat: "digital",
+        prompt: "რა არის ზმნის „დაკლიკვა“ ქართული შესატყვისი?",
+        term: "დაკლიკვა",
+        options: ["დაწკაპუნება", "გადიდება", "ჩაკეცვა", "გადახვევა"],
+        answer: "დაწკაპუნება",
+        explanation: "ინგლისური to click ქართულად არის „დაწკაპუნება“ (მაგ.: „დააწკაპუნეთ ბმულზე“).",
+        source: "barbarisms.ge — ბარბარიზმების ლექსიკონი"
+      },
+      {
+        cat: "digital",
+        prompt: "რომელია „გაშეარების“ / „დაშეარების“ სწორი შესატყვისი?",
+        term: "გაშეარება",
+        options: ["გაზიარება", "გადამოწმება", "შესწორება", "გამოწერა"],
+        answer: "გაზიარება",
+        explanation: "ინგლისური to share ქართულად არის „გაზიარება“.",
+        source: "barbarisms.ge — ბარბარიზმების ლექსიკონი"
+      },
+      {
+        cat: "digital",
+        prompt: "როგორ ითქმის ქართულად „დათაგვა“?",
+        term: "დათაგვა",
+        options: ["მონიშვნა", "შეჯამება", "დაარქივება", "დაკავშირება"],
+        answer: "მონიშვნა",
+        explanation: "ინგლისური to tag ქართულად არის „მონიშვნა“ — მაგ.: „მეგობრები მონიშნე ფოტოზე“.",
+        source: "barbarisms.ge — ბარბარიზმების ლექსიკონი"
+      }
+    ];
+
+    const state = {
+      selectedCat: "all",
+      deck: [],
+      index: 0,
+      score: 0,
+      streak: 0,
+      maxStreak: 0,
+      answered: false,
+      history: [],
+      timerEnabled: true,
+      timeLimit: 15,
+      timeLeft: 15,
+      timerId: null,
+      totalSeconds: 0,
+      soundOn: true,
+      lastDeckBase: []
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function renderDictionary() {
+      const tbody = $("dictBody");
+      tbody.innerHTML = "";
+      QUESTIONS.forEach((q) => {
+        const bad = q.term ? q.term : q.options.find((o) => o !== q.answer);
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="bad-word">${bad}</td>
+          <td class="good-word">${q.answer}</td>
+          <td style="color:var(--muted);font-size:0.82rem;">${q.source.split(" — ")[0]}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function playTone(type) {
+      if (!state.soundOn) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        const now = ctx.currentTime;
+        if (type === "ok") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        } else {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(165, now + 0.2);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        }
+      } catch (e) {}
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+      $(id).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function clearTimer() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+    }
+
+    function showToast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function startQuiz(customDeck = null) {
+      clearTimer();
+      state.timerEnabled = $("timerToggle").checked;
+      const doShuffle = $("shuffleToggle").checked;
+
+      let base = customDeck
+        ? customDeck.slice()
+        : state.selectedCat === "all"
+          ? QUESTIONS.slice()
+          : QUESTIONS.filter((q) => q.cat === state.selectedCat);
+
+      state.lastDeckBase = base.slice();
+      state.deck = (doShuffle ? shuffle(base) : base).map((q) => ({
+        ...q,
+        displayOptions: shuffle(q.options)
+      }));
+
+      state.index = 0;
+      state.score = 0;
+      state.streak = 0;
+      state.maxStreak = 0;
+      state.totalSeconds = 0;
+      state.history = [];
+      state.answered = false;
+
+      showScreen("quizScreen");
+      renderQuestion();
+    }
+
+    function startTimer() {
+      clearTimer();
+      if (!state.timerEnabled) {
+        $("timerWrap").classList.add("hidden");
+        $("timerText").textContent = "ულიმიტო დრო";
+        return;
+      }
+      $("timerWrap").classList.remove("hidden");
+      state.timeLeft = state.timeLimit;
+      updateTimerUI();
+      const started = Date.now();
+      state.timerId = setInterval(() => {
+        const elapsed = (Date.now() - started) / 1000;
+        state.timeLeft = Math.max(0, state.timeLimit - elapsed);
+        updateTimerUI();
+        if (state.timeLeft <= 0) {
+          clearTimer();
+          handleTimeout();
+        }
+      }, 100);
+    }
+
+    function updateTimerUI() {
+      const pct = (state.timeLeft / state.timeLimit) * 100;
+      const fill = $("timerFill");
+      fill.style.width = `${pct}%`;
+      fill.style.backgroundColor = pct > 50 ? "var(--success)" : pct > 25 ? "var(--warning)" : "var(--danger)";
+      $("timerText").textContent = `⏱ ${Math.ceil(state.timeLeft)} წმ`;
+    }
+
+    function renderQuestion() {
+      const q = state.deck[state.index];
+      state.answered = false;
+
+      $("qCounter").textContent = `კითხვა ${state.index + 1} / ${state.deck.length}`;
+      $("scorePill").textContent = `✅ ქულა: ${state.score}`;
+      $("streakPill").textContent = `🔥 სერია: ${state.streak}`;
+      $("bestStreakHint").textContent = `საუკეთესო სერია: ${state.maxStreak}`;
+      $("progressFill").style.width = `${((state.index) / state.deck.length) * 100}%`;
+      $("qBadge").textContent = CAT_LABELS[q.cat];
+
+      $("qPrompt").innerHTML = q.term
+        ? `${q.prompt}<br><span class="q-term">${q.term}</span>`
+        : q.prompt;
+
+      const grid = $("answersGrid");
+      grid.innerHTML = "";
+      q.displayOptions.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ans-btn";
+        btn.innerHTML = `<span class="ans-key">${i + 1}</span><span>${opt}</span>`;
+        btn.addEventListener("click", () => selectAnswer(opt, btn));
+        grid.appendChild(btn);
+      });
+
+      const fb = $("feedbackBox");
+      fb.className = "feedback";
+      $("nextBtn").style.display = "none";
+      $("nextBtn").textContent = state.index === state.deck.length - 1 ? "შედეგების ნახვა →" : "შემდეგი კითხვა →";
+
+      state.questionStart = Date.now();
+      startTimer();
+    }
+
+    function selectAnswer(choice, clickedBtn) {
+      if (state.answered) return;
+      state.answered = true;
+      clearTimer();
+
+      const spent = Math.max(1, Math.round((Date.now() - state.questionStart) / 1000));
+      state.totalSeconds += spent;
+
+      const q = state.deck[state.index];
+      const isCorrect = choice === q.answer;
+      const buttons = document.querySelectorAll(".ans-btn");
+
+      buttons.forEach((b) => {
+        b.disabled = true;
+        const text = b.querySelectorAll("span")[1].textContent;
+        if (text === q.answer) {
+          b.classList.add("correct");
+        } else if (b === clickedBtn && !isCorrect) {
+          b.classList.add("wrong");
+        } else {
+          b.classList.add("dimmed");
+        }
+      });
+
+      const fb = $("feedbackBox");
+      if (isCorrect) {
+        state.score++;
+        state.streak++;
+        state.maxStreak = Math.max(state.maxStreak, state.streak);
+        fb.className = "feedback show ok";
+        $("fbTitle").textContent = "🎉 სწორია!";
+        playTone("ok");
+      } else {
+        state.streak = 0;
+        fb.className = "feedback show bad";
+        $("fbTitle").textContent = `❌ არასწორია — სწორი პასუხია: „${q.answer}“`;
+        playTone("bad");
+      }
+
+      $("fbText").textContent = q.explanation;
+      $("fbSource").textContent = `წყარო: ${q.source}`;
+      $("scorePill").textContent = `✅ ქულა: ${state.score}`;
+      $("streakPill").textContent = `🔥 სერია: ${state.streak}`;
+      $("bestStreakHint").textContent = `საუკეთესო სერია: ${state.maxStreak}`;
+      $("progressFill").style.width = `${((state.index + 1) / state.deck.length) * 100}%`;
+      $("nextBtn").style.display = "inline-flex";
+
+      state.history.push({ q, chosen: choice, correct: isCorrect });
+    }
+
+    function handleTimeout() {
+      if (state.answered) return;
+      state.answered = true;
+      state.totalSeconds += state.timeLimit;
+      state.streak = 0;
+
+      const q = state.deck[state.index];
+      document.querySelectorAll(".ans-btn").forEach((b) => {
+        b.disabled = true;
+        const text = b.querySelectorAll("span")[1].textContent;
+        if (text === q.answer) b.classList.add("correct");
+        else b.classList.add("dimmed");
+      });
+
+      const fb = $("feedbackBox");
+      fb.className = "feedback show timeout";
+      $("fbTitle").textContent = `⏱ დრო ამოიწურა — სწორი პასუხია: „${q.answer}“`;
+      $("fbText").textContent = q.explanation;
+      $("fbSource").textContent = `წყარო: ${q.source}`;
+      $("streakPill").textContent = `🔥 სერია: 0`;
+      $("progressFill").style.width = `${((state.index + 1) / state.deck.length) * 100}%`;
+      $("nextBtn").style.display = "inline-flex";
+      playTone("bad");
+
+      state.history.push({ q, chosen: "— (დრო ამოიწურა)", correct: false });
+    }
+
+    function nextStep() {
+      if (state.index < state.deck.length - 1) {
+        state.index++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      clearTimer();
+      showScreen("resultScreen");
+
+      const total = state.deck.length;
+      const wrong = total - state.score;
+      const pct = Math.round((state.score / total) * 100);
+
+      $("resPct").textContent = `${pct}%`;
+      $("resFraction").textContent = `${state.score} / ${total}`;
+      $("stCorrect").textContent = state.score;
+      $("stWrong").textContent = wrong;
+      $("stStreak").textContent = state.maxStreak;
+      $("stTime").textContent = `${state.totalSeconds}წმ`;
+
+      const circ = 2 * Math.PI * 52;
+      const ring = $("scoreRing");
+      ring.style.stroke = pct >= 80 ? "var(--success)" : pct >= 55 ? "var(--primary)" : "var(--accent)";
+      ring.style.strokeDashoffset = circ;
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          ring.style.strokeDashoffset = circ * (1 - pct / 100);
+        }, 60);
+      });
+
+      let title = "", msg = "";
+      if (pct >= 90) {
+        title = "👑 ქართული ენის ელჩი!";
+        msg = "ბრწყინვალე შედეგია — ენობრივი სიზუსტე და ბარბარიზმების ქართული შესატყვისები ძალიან კარგად იცი.";
+      } else if (pct >= 70) {
+        title = "🌟 ძალიან კარგი შედეგია!";
+        msg = "მყარი ცოდნა გაქვს. გადახედე ქვემოთ რამდენიმე შეცდომას და შემდეგ ცდაზე 100%-ს დააფიქსირებ.";
+      } else if (pct >= 45) {
+        title = "👍 სწორ გზაზე ხარ!";
+        msg = "კარგი დასაწყისია — მინი-ლექსიკონის დახმარებით და შეცდომების გამეორებით მარტივად გააუმჯობესებ შედეგს.";
+      } else {
+        title = "💪 კიდევ ერთი ცდა!";
+        msg = "ყოველდღიური ბარბარიზმები ხშირად გვაბნევს. გადახედე განმარტებებს და სცადე თავიდან!";
+      }
+      $("resTitle").textContent = title;
+      $("resMessage").textContent = msg;
+
+      const bd = {};
+      state.history.forEach((item) => {
+        const c = item.q.cat;
+        if (!bd[c]) bd[c] = { ok: 0, total: 0 };
+        bd[c].total++;
+        if (item.correct) bd[c].ok++;
+      });
+      const bdList = $("breakdownList");
+      bdList.innerHTML = "";
+      Object.keys(bd).forEach((c) => {
+        const p = Math.round((bd[c].ok / bd[c].total) * 100);
+        const row = document.createElement("div");
+        row.className = "bd-row";
+        row.innerHTML = `
+          <div class="bd-head"><span>${CAT_LABELS[c]}</span><span>${bd[c].ok}/${bd[c].total} (${p}%)</span></div>
+          <div class="bd-bar"><div class="bd-fill" style="width:${p}%"></div></div>
+        `;
+        bdList.appendChild(row);
+      });
+
+      const wrongQs = state.history.filter((h) => !h.correct).map((h) => h.q);
+      const retryBtn = $("retryWrongBtn");
+      if (wrongQs.length > 0) {
+        retryBtn.style.display = "inline-flex";
+        retryBtn.onclick = () => startQuiz(wrongQs);
+      } else {
+        retryBtn.style.display = "none";
+      }
+
+      const revList = $("reviewList");
+      revList.innerHTML = "";
+      state.history.forEach((h, i) => {
+        const div = document.createElement("div");
+        div.className = `rev-item ${h.correct ? "" : "wrong"}`;
+        const qLabel = h.q.term ? `${h.q.prompt} („${h.q.term}“)` : h.q.prompt;
+        div.innerHTML = `
+          <div class="rev-q">${i + 1}. ${h.correct ? "✅" : "❌"} ${qLabel}</div>
+          <div class="rev-a">შენი პასუხი: <strong>${h.chosen}</strong> · სწორი პასუხი: <strong style="color:var(--success)">${h.q.answer}</strong></div>
+          <div class="rev-exp">${h.q.explanation}</div>
+        `;
+        revList.appendChild(div);
+      });
+    }
+
+    document.querySelectorAll(".cat-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll(".cat-card").forEach((c) => c.classList.remove("selected"));
+        card.classList.add("selected");
+        state.selectedCat = card.dataset.cat;
+      });
+    });
+
+    $("startBtn").addEventListener("click", () => startQuiz());
+    $("nextBtn").addEventListener("click", nextStep);
+    $("replayBtn").addEventListener("click", () => startQuiz(state.lastDeckBase));
+    $("homeBtn").addEventListener("click", () => { clearTimer(); showScreen("startScreen"); });
+    $("quitBtn").addEventListener("click", () => { clearTimer(); showScreen("startScreen"); });
+    $("brandHome").addEventListener("click", () => { clearTimer(); showScreen("startScreen"); });
+
+    $("copyBtn").addEventListener("click", async () => {
+      const pct = Math.round((state.score / state.deck.length) * 100);
+      const text = `ქართული ენის ინტერნეტრესურსი — ჩემი შედეგი ქვიზში: ${state.score}/${state.deck.length} (${pct}%), მაქს. სერია: ${state.maxStreak}!`;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("შედეგი დაკოპირდა!");
+      } catch (e) {
+        showToast("კოპირება ვერ მოხერხდა — მონიშნე ტექსტი ხელით.");
+      }
+    });
+
+    $("soundToggleBtn").addEventListener("click", () => {
+      state.soundOn = !state.soundOn;
+      $("soundToggleBtn").textContent = state.soundOn ? "🔊" : "🔇";
+    });
+
+    $("themeToggleBtn").addEventListener("click", () => {
+      const html = document.documentElement;
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      $("themeToggleBtn").textContent = next === "dark" ? "☀️" : "🌙";
+    });
+
+    const openDict = () => { $("dictModal").classList.add("open"); $("dictModal").setAttribute("aria-hidden", "false"); };
+    const closeDict = () => { $("dictModal").classList.remove("open"); $("dictModal").setAttribute("aria-hidden", "true"); };
+    $("openDictBtn").addEventListener("click", openDict);
+    $("closeDictBtn").addEventListener("click", closeDict);
+    $("dictModal").addEventListener("click", (e) => { if (e.target === $("dictModal")) closeDict(); });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { closeDict(); return; }
+      if (!$("quizScreen").classList.contains("active")) return;
+      if (e.key === "Enter" && state.answered) {
+        nextStep();
+      } else if (!state.answered && ["1", "2", "3", "4"].includes(e.key)) {
+        const idx = parseInt(e.key, 10) - 1;
+        const btns = document.querySelectorAll(".ans-btn");
+        if (btns[idx]) btns[idx].click();
+      }
+    });
+
+    renderDictionary();
+  </script>
+</body>
+</html>
